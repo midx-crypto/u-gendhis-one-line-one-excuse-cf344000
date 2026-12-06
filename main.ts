@@ -14,9 +14,15 @@ import { join } from 'node:path';
 
 const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+const LINE =
+  'We delayed the game again because the final boss unionised, and legally we cannot ship until his demands for a smaller health bar are met.';
+
+// The gate takes 1 to 200 characters: refuse to write anything outside it
+// rather than submit an entry the gate would score 0.
+if (LINE.length < 1 || LINE.length > 200) {
+  throw new Error(`entry line is ${LINE.length} characters, outside the 1-200 gate`);
+}
+
 mkdirSync(OUTPUT_DIR, { recursive: true });
 
-writeFileSync(
-  join(OUTPUT_DIR, 'entry.txt'),
-  'We delayed the game again because the final boss unionised, and legally we cannot ship until his demands for a smaller health bar are met.',
-);
+writeFileSync(join(OUTPUT_DIR, 'entry.txt'), LINE);
